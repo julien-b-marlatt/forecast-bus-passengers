@@ -27,13 +27,13 @@ Forecasting 2025 monthly bus passengers for Dublin Bus
 ## Forecasting
 ### SARIMA
 - Full and Merged time series are differenced until stationary
-- Constant variance suggests no transformation is required (confirmed by auto.arima())
+- Constant variance suggests no transformation is required
 - ACF/PACF plots are used to determine initial SARIMA model candidates
-- Iterate initial models and compare fit using AICc to determine best fitting model
-- Residual checks are performed to confirm that the residuals behave as white noise
+- Iterate initial models by adjusting AR and MA by +/-1 and compare fit using AICc to determine best fitting model
+- Residual checks are performed on best fitting model to confirm that the residuals behave as white noise
 
 ### ETS
-- Decompose Full and Merged time series: determined additive seasonality
+- Decompose Full and Merged time series to determine seasonality
 - Fit ETS models and compare using AICc to determine best fit: ETA (A,A,A)
 - Residual checks are performed to confirm that the residuals behave as white noise
 
@@ -58,5 +58,7 @@ Forecasting 2025 monthly bus passengers for Dublin Bus
 | ETS(A,A,A) | 618,619 | **849,344** | **4.12%** | **5.85%** |
 | Combined | – | 1,113,014 | – | 7.74% |
 
-Table: Summary of RMSE and MAPE scores for fit and forecast accuracy of all six models. The ETS (A,A,A)
-model trained from the merged time series training set was the best predictor of 2024 bus passenger numbers.
+Table: Summary of RMSE and MAPE scores for fit and forecast accuracy of all models across both time series (Full and Merged). 
+
+### Proposed Final Model
+ETS (A,A,A) model trained from the **merged time series** training set

@@ -1,7 +1,7 @@
 # forecast-bus-passengers
 Forecasting 2025 monthly bus passengers for Dublin Bus 
 
-## Requirements
+## Libraries used
 * tidyverse
 * scales
 * forecast
